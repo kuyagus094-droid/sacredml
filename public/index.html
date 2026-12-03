@@ -230,7 +230,7 @@
         btn.textContent = "VERIFYING..."; btn.disabled = true; errorEl.style.display = 'none';
         
         try {
-            const res = await fetch(`/list?password=${pass}&hwid=${DEVICE_HWID}`);
+            const res = await fetch(`/list?password=${encodeURIComponent(pass)}&hwid=${encodeURIComponent(DEVICE_HWID)}`);
             const data = await res.json();
 
             if (data.status === "error" || data.message) {
@@ -272,8 +272,12 @@
 
     window.onload = async function() {
         DEVICE_HWID = generateDeviceId();
+        const passInput = document.getElementById('adminPass');
+        passInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') login();
+        });
         const savedKey = localStorage.getItem('resellerKey');
-        if (savedKey) { document.getElementById('adminPass').value = savedKey; await login(); }
+        if (savedKey) { passInput.value = savedKey; await login(); }
     };
 
     function updateStats() {
@@ -297,7 +301,7 @@
     async function generateKey() {
         const duration = document.getElementById('duration').value;
         const unit = document.getElementById('unit').value;
-        const res = await fetch(`/generate?password=${RESELLER_KEY}&duration=${duration}&unit=${unit}&hwid=${DEVICE_HWID}`);
+        const res = await fetch(`/generate?password=${encodeURIComponent(RESELLER_KEY)}&duration=${encodeURIComponent(duration)}&unit=${encodeURIComponent(unit)}&hwid=${encodeURIComponent(DEVICE_HWID)}`);
         const data = await res.json();
         
         if (data.status === "success") {
@@ -312,7 +316,7 @@
     async function loadKeys(passedData = null) {
         let data = passedData;
         if (!data) {
-            const res = await fetch(`/list?password=${RESELLER_KEY}&hwid=${DEVICE_HWID}`);
+            const res = await fetch(`/list?password=${encodeURIComponent(RESELLER_KEY)}&hwid=${encodeURIComponent(DEVICE_HWID)}`);
             if (!res.ok) { logout(); return; }
             data = await res.json();
             if (data.status === "error") { alert("Session expired. Please login again."); logout(); return; }
@@ -409,13 +413,13 @@
     }
 
     async function togglePause(key) {
-        await fetch(`/toggle-pause?password=${RESELLER_KEY}&key=${key}&hwid=${DEVICE_HWID}`);
+        await fetch(`/toggle-pause?password=${encodeURIComponent(RESELLER_KEY)}&key=${encodeURIComponent(key)}&hwid=${encodeURIComponent(DEVICE_HWID)}`);
         loadKeys(); 
     }
 
     async function deleteKey(key) {
         if(!confirm("Sigurado ka bang gusto mong i-delete ang key na ito?")) return;
-        await fetch(`/delete?password=${RESELLER_KEY}&key=${key}&hwid=${DEVICE_HWID}`);
+        await fetch(`/delete?password=${encodeURIComponent(RESELLER_KEY)}&key=${encodeURIComponent(key)}&hwid=${encodeURIComponent(DEVICE_HWID)}`);
         loadKeys(); 
     }
 
