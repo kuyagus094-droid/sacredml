@@ -6,8 +6,8 @@ const app = express();
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
-const MAIN_PANEL_URL = process.env.MAIN_PANEL_URL || "https://testlang.onrender.com";
-const ADMIN_PASS = process.env.ADMIN_PASS || "admin123"; 
+const MAIN_PANEL_URL = process.env.MAIN_PANEL_URL || "https://sacredml.onrender.com/";
+const ADMIN_PASS = process.env.ADMIN_PASS || "sacred"; 
 
 async function fetchWithRetry(url, options, retries = 3, delay = 3000) {
     for (let i = 0; i < retries; i++) {
